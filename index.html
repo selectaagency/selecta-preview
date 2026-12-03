@@ -245,6 +245,20 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 
 /* Note */
 .notes { background: var(--paper); color: var(--paper-txt); }
+.news .app-head { justify-content: flex-start; gap: 10px; }
+.news .app-head h1 { flex: 1; margin: 0; font-size: 24px; text-align: left; letter-spacing: -.4px; }
+.news-body { padding: 18px 20px 26px; display: flex; flex-direction: column; gap: 12px; }
+.news-body h2 { margin: 4px 0 0; font-size: 26px; letter-spacing: -.6px; color: var(--txt); }
+.news-lead { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.news-body form { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.news-body input[type="email"] { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card2); color: var(--txt); font-size: 16px; user-select: text; }
+.news-ok { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.news-ok input { margin-top: 2px; flex: none; }
+.news-btn { margin-top: 4px; min-height: 46px; border: 0; border-radius: 12px; background: var(--txt); color: var(--ink); font-weight: 700; font-size: 15px; }
+.news-btn:active { transform: translateY(1px); }
+.news-msg { margin: 0; min-height: 18px; font-size: 13px; color: var(--accent, #0A84FF); }
+.news-note { margin: auto 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.news-note a { color: var(--txt); }
 .notes .app-body { padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 14px; }
 .notes h2 { margin: 0; font-size: 26px; letter-spacing: -.4px; }
 .notes p { margin: 0; font-size: 16px; line-height: 1.5; letter-spacing: -.1px; }
@@ -2860,6 +2874,23 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
     <button class="home-bar" data-open="home" aria-label="Retour à l'accueil"><span class="bar"></span></button>
   </section>
 
+  <section class="screen app cold news" data-app="news" aria-label="Newsletter">
+    <header class="app-head"><button class="back" data-open="home" aria-label="Accueil"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><h1>Newsletter</h1></header>
+    <div class="app-body news-body">
+      <h2>La lettre de Selecta</h2>
+      <p class="news-lead">Une fois par mois : les dates, les sorties, les annonces de Satine, Filiz et Mitty. Rien d'autre, et jamais revendu.</p>
+      <form id="news-form" novalidate>
+        <label class="sr" for="news-mail">Ton adresse e-mail</label>
+        <input id="news-mail" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.com" required>
+        <label class="news-ok" for="news-consent"><input id="news-consent" type="checkbox" required><span>J'accepte de recevoir la lettre de Selecta. Désinscription en un clic.</span></label>
+        <button type="submit" class="news-btn">S'inscrire</button>
+        <p id="news-msg" class="news-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="news-note">Vos données servent uniquement à l'envoi de la lettre. <a href="legal/confidentialite.html">Politique de confidentialité</a>.</p>
+    </div>
+    <button class="home-bar" data-open="home" aria-label="Retour à l'accueil"><span class="bar"></span></button>
+  </section>
+
   <section class="screen app cold notes" data-app="notes" aria-label="Notes">
     <header class="app-head"><button class="back" data-open="home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Accueil</button><span class="app-title">Notes</span><i></i></header>
     <div class="app-body">
@@ -3397,6 +3428,7 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
     ['Spotify', 'spotify', SPOTIFY, 'listen'],
     ['Merch', 'merch-vinter', MERCHICON, 'merch'],
     /* jeu de Mitty : s'ouvre dans un onglet (le jeu a besoin du paysage plein écran) */
+    ['NEWS', 'news-ios', '<svg width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="#0E0E10"/><rect x="12" y="20" width="36" height="22" rx="3" fill="#F5F2EA"/><path d="M12 22l18 13 18-13" stroke="#0E0E10" stroke-width="2.6" fill="none"/></svg>', 'news'],
     ['DASH', 'dash-ios', '<svg width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="#63b84a"/><path d="M23 17l21 13-21 13z" fill="#fff"/></svg>', 'dash', 'https://selectaagency.github.io/geomitty-dash/']
   ];
   window.__APPS = APPS;
@@ -9151,6 +9183,35 @@ document.addEventListener('app:screen', function (e) {
   var mo = new MutationObserver(function (m) { if (m.some(function (x) { var c = x.target.classList; return (c.contains('open') || c.contains('pinned')) !== c.contains('ready'); })) sync(); });
   Array.prototype.forEach.call(phone.querySelectorAll('.screen.app'), function (a) { mo.observe(a, { attributes: true, attributeFilter: ['class'] }); });
   sync();
+})();
+</script>
+<script>
+/* Inscription à la newsletter.
+   ENDPOINT : coller ici l'URL du formulaire hébergé (Brevo → Formulaires →
+   « Partager » → lien du formulaire). Tant qu'il est vide, le formulaire
+   bascule sur un e-mail prérempli, qui fonctionne mais ne remplit aucune base. */
+(function () {
+  var ENDPOINT = '';
+  var form = document.getElementById('news-form');
+  if (!form) return;
+  var msg = document.getElementById('news-msg');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var mail = (document.getElementById('news-mail').value || '').trim();
+    var consent = document.getElementById('news-consent').checked;
+    if (!/^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$/.test(mail)) { msg.textContent = 'Vérifie ton adresse e-mail.'; return; }
+    if (!consent) { msg.textContent = 'Coche la case pour recevoir la lettre.'; return; }
+    if (ENDPOINT) {
+      var fd = new FormData(); fd.append('EMAIL', mail);
+      fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: fd })
+        .then(function () { msg.textContent = 'Inscription envoyée — vérifie ta boîte pour confirmer.'; form.reset(); })
+        .catch(function () { msg.textContent = 'Ça n\'a pas marché, réessaie dans un instant.'; });
+    } else {
+      location.href = 'mailto:contact@selecta.agency?subject=' + encodeURIComponent('Inscription newsletter') +
+        '&body=' + encodeURIComponent('Bonjour, je souhaite recevoir la lettre de Selecta : ' + mail);
+      msg.textContent = 'Ton app Mail s’ouvre pour finaliser l’inscription.';
+    }
+  });
 })();
 </script>
 </body>
