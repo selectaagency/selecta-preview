@@ -2662,12 +2662,23 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
 /* GEOMITTY DASH : le jeu occupe toute la fenêtre, sans marge */
 .screen.app[data-app="dash"] .app-body { padding: 0; background: #0B0F14; overflow: hidden; }
 .dash-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #0B0F14; }
-.dash-home, .dash-full { position: absolute; z-index: 6; top: max(14px, env(safe-area-inset-top)); min-height: 34px; border-radius: 17px;
+.dash-home, .dash-full { position: absolute; z-index: 6; top: max(46px, calc(env(safe-area-inset-top) + 12px)); min-height: 34px; border-radius: 17px;
   background: rgba(12,18,26,.62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   color: #F4F1E8; font: 700 12px/1 'Archivo', Inter, sans-serif; letter-spacing: .04em;
   box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 4px 14px rgba(0,0,0,.35); }
 .dash-home { left: 14px; width: 34px; padding: 0; display: flex; align-items: center; justify-content: center; }
 .dash-full { left: 56px; right: auto; width: 34px; padding: 0; display: flex; align-items: center; justify-content: center; }
+/* en portrait, le jeu affiche « tourne ton téléphone » : on montre une affiche propre à la place */
+.dash-poster { position: absolute; inset: 0; z-index: 4; display: none; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 32px 28px; text-align: center; color: #F4F1E8;
+  background: radial-gradient(120% 80% at 50% 15%, #1B2F45 0%, #0B0F14 70%); }
+.screen.app[data-app="dash"].dash-portrait .dash-poster { display: flex; }
+.dash-poster .dp-ico { width: 104px; height: 104px; border-radius: 24px; overflow: hidden; box-shadow: 0 14px 30px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.09); }
+.dash-poster .dp-ico svg { width: 100%; height: 100%; display: block; }
+.dash-poster h2 { margin: 4px 0 0; font: 900 22px/1.1 'Archivo', Inter, sans-serif; letter-spacing: -.01em; }
+.dash-poster p { margin: 0; font: 500 13.5px/1.5 Inter, sans-serif; color: #B9C3CE; max-width: 250px; }
+.dash-poster .dp-play { margin-top: 8px; min-height: 46px; padding: 0 22px; border-radius: 23px; border: 0;
+  background: #F4F1E8; color: #0B0F14; font: 800 14px/1 'Archivo', Inter, sans-serif; letter-spacing: .02em; }
 </style>
 </head>
 <body>
@@ -3098,7 +3109,13 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
     <section class="screen app cold dash" data-app="dash" aria-label="Geomitty Dash">
     <div class="app-body">
       <iframe class="dash-frame" id="dash-frame" data-src="dash/index.html" title="Geomitty Dash — le jeu de Mitty" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
-      <button type="button" class="dash-home" data-open="home" aria-label="Accueil"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 5.4L8 12l6.6 6.6"/></svg></button>
+      <div class="dash-poster" id="dash-poster">
+        <div class="dp-ico"><svg width="60" height="60" viewBox="0 0 60 60" shape-rendering="crispEdges"><rect x="0.00" y="0.00" width="60.00" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="3.75" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="18.75" y="3.75" width="22.50" height="3.75" fill="#F6C25B"/><rect x="45.00" y="3.75" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="7.50" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="15.00" y="7.50" width="30.00" height="3.75" fill="#F6C25B"/><rect x="48.75" y="7.50" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="11.25" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="15.00" y="11.25" width="30.00" height="3.75" fill="#F6C25B"/><rect x="48.75" y="11.25" width="3.75" height="3.75" fill="#FFD24A"/><rect x="52.50" y="11.25" width="7.50" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="15.00" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="18.75" y="15.00" width="3.75" height="3.75" fill="#F6C25B"/><rect x="22.50" y="15.00" width="15.00" height="3.75" fill="#FFDCC4"/><rect x="37.50" y="15.00" width="7.50" height="3.75" fill="#F6C25B"/><rect x="48.75" y="15.00" width="3.75" height="3.75" fill="#FFD24A"/><rect x="52.50" y="15.00" width="7.50" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="18.75" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="15.00" y="18.75" width="3.75" height="3.75" fill="#F6C25B"/><rect x="18.75" y="18.75" width="22.50" height="3.75" fill="#FFDCC4"/><rect x="41.25" y="18.75" width="3.75" height="3.75" fill="#F6C25B"/><rect x="48.75" y="18.75" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="22.50" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="15.00" y="22.50" width="3.75" height="3.75" fill="#F6C25B"/><rect x="18.75" y="22.50" width="3.75" height="3.75" fill="#FFDCC4"/><rect x="22.50" y="22.50" width="3.75" height="3.75" fill="#2A2320"/><rect x="26.25" y="22.50" width="7.50" height="3.75" fill="#F2C9A8"/><rect x="33.75" y="22.50" width="3.75" height="3.75" fill="#2A2320"/><rect x="37.50" y="22.50" width="3.75" height="3.75" fill="#FFDCC4"/><rect x="41.25" y="22.50" width="3.75" height="3.75" fill="#F6C25B"/><rect x="48.75" y="22.50" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="26.25" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="15.00" y="26.25" width="3.75" height="3.75" fill="#F6C25B"/><rect x="18.75" y="26.25" width="22.50" height="3.75" fill="#FFDCC4"/><rect x="41.25" y="26.25" width="3.75" height="3.75" fill="#F6C25B"/><rect x="48.75" y="26.25" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="30.00" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="18.75" y="30.00" width="22.50" height="3.75" fill="#FFDCC4"/><rect x="45.00" y="30.00" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="33.75" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="18.75" y="33.75" width="22.50" height="3.75" fill="#3C82E8"/><rect x="45.00" y="33.75" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="37.50" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="18.75" y="37.50" width="3.75" height="3.75" fill="#3C82E8"/><rect x="22.50" y="37.50" width="3.75" height="3.75" fill="#FFFFFF"/><rect x="26.25" y="37.50" width="7.50" height="3.75" fill="#3C82E8"/><rect x="33.75" y="37.50" width="3.75" height="3.75" fill="#FFFFFF"/><rect x="37.50" y="37.50" width="3.75" height="3.75" fill="#3C82E8"/><rect x="45.00" y="37.50" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="41.25" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="11.25" y="41.25" width="11.25" height="3.75" fill="#3C82E8"/><rect x="22.50" y="41.25" width="3.75" height="3.75" fill="#FFFFFF"/><rect x="26.25" y="41.25" width="7.50" height="3.75" fill="#3C82E8"/><rect x="33.75" y="41.25" width="3.75" height="3.75" fill="#FFFFFF"/><rect x="37.50" y="41.25" width="7.50" height="3.75" fill="#3C82E8"/><rect x="45.00" y="41.25" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="45.00" width="15.00" height="3.75" fill="#7ECB6E"/><rect x="15.00" y="45.00" width="22.50" height="3.75" fill="#3C82E8"/><rect x="37.50" y="45.00" width="22.50" height="3.75" fill="#7ECB6E"/><rect x="0.00" y="48.75" width="60.00" height="3.75" fill="#7ECB6E"/><rect x="0.00" y="52.50" width="60.00" height="3.75" fill="#4FA45A"/><rect x="0.00" y="56.25" width="60.00" height="3.75" fill="#4FA45A"/></svg></div>
+        <h2>Geomitty Dash</h2>
+        <p>Le jeu de Mitty se joue à l'horizontale.</p>
+        <button type="button" class="dp-play" id="dash-play">Jouer en plein écran</button>
+      </div>
+      <button type="button" class="dash-home" data-open="home" aria-label="Accueil" title="Accueil"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></button>
       <button type="button" class="dash-full" id="dash-full" aria-label="Jouer en plein écran" title="Jouer en plein écran"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button>
     </div>
     <button class="home-bar" data-open="home" aria-label="Retour à l'accueil"><span class="bar"></span></button>
@@ -3480,9 +3497,19 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
   /* le jeu ne se charge qu'à l'ouverture de l'app : sinon sa musique
      peut démarrer dès le déverrouillage, ce qui n'a aucun sens ici */
   var dashFrame = document.getElementById('dash-frame');
+  var dashScreen = document.querySelector('.screen.app[data-app="dash"]');
+  function syncDash() {
+    if (!dashScreen) return;
+    var b = dashScreen.querySelector('.app-body').getBoundingClientRect();
+    dashScreen.classList.toggle('dash-portrait', b.height > b.width * 1.05);
+  }
   function loadDash() {
+    syncDash();
     if (dashFrame && !dashFrame.getAttribute('src')) dashFrame.src = dashFrame.dataset.src;
   }
+  window.addEventListener('resize', syncDash);
+  var dashPlay = document.getElementById('dash-play');
+  if (dashPlay) dashPlay.addEventListener('click', function () { window.open('dash/index.html', '_blank', 'noopener'); });
   new MutationObserver(function () {
     if (document.getElementById('phone').getAttribute('data-screen') === 'dash') loadDash();
   }).observe(document.getElementById('phone'), { attributes: true, attributeFilter: ['data-screen'] });
