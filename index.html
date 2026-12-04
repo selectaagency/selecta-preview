@@ -3097,7 +3097,7 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
 
     <section class="screen app cold dash" data-app="dash" aria-label="Geomitty Dash">
     <div class="app-body">
-      <iframe class="dash-frame" id="dash-frame" src="dash/index.html" title="Geomitty Dash — le jeu de Mitty" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
+      <iframe class="dash-frame" id="dash-frame" data-src="dash/index.html" title="Geomitty Dash — le jeu de Mitty" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
       <button type="button" class="dash-home" data-open="home" aria-label="Accueil"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 5.4L8 12l6.6 6.6"/></svg></button>
       <button type="button" class="dash-full" id="dash-full" aria-label="Jouer en plein écran" title="Jouer en plein écran"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button>
     </div>
@@ -3432,22 +3432,9 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
     '<path d="M26.6 18.4a3.4 3.4 0 1 1 4.6 3.2c-.8.3-1.2 1-1.2 1.8v2.2"/><path d="M30 25.6L12.5 37.8c-1.3.9-.7 2.9.9 2.9h33.2c1.6 0 2.2-2 .9-2.9z"/></g>' +
     '<g transform="rotate(-14 41 44)"><path d="M35.5 38.5h10.2a2 2 0 0 1 2 2v7.2a2 2 0 0 1-2 2H35.5l-4.2-5.6z" fill="url(#mct)"/><circle cx="35.6" cy="44.1" r="1.4" fill="#0B0A10"/></g></svg>';
   var COLICON = '';
-  /* GEOMITTY DASH : Mitty (cheveux blonds, survêtement bleu) sur fond ciel/herbe */
-  var DASHICON = '<svg width="60" height="60" viewBox="0 0 60 60">' +
-    '<defs><linearGradient id="dg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEFF8"/><stop offset="1" stop-color="#9FDCC4"/></linearGradient>' +
-    '<linearGradient id="dg-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ECB6E"/><stop offset="1" stop-color="#4FA45A"/></linearGradient>' +
-    '<linearGradient id="dg-suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C82E8"/><stop offset="1" stop-color="#2A5FC2"/></linearGradient></defs>' +
-    '<rect width="60" height="60" fill="url(#dg-sky)"/>' +
-    '<path d="M0 40q14-7 30-3t30 1v22H0z" fill="url(#dg-grass)"/>' +
-    '<circle cx="48" cy="13" r="6" fill="#FFD24A"/><circle cx="48" cy="13" r="3.4" fill="none" stroke="#E0A72B" stroke-width="1.2"/>' +
-    '<circle cx="16.5" cy="30" r="7" fill="#F6C25B"/><circle cx="43.5" cy="30" r="7" fill="#F6C25B"/>' +
-    '<rect x="27" y="32" width="6" height="6" rx="2" fill="#F2C9A8"/>' +
-    '<path d="M20 50V40a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v10z" fill="url(#dg-suit)"/>' +
-    '<path d="M25 35.4v14M35 35.4v14" stroke="#FFFFFF" stroke-width="1.7"/>' +
-    '<rect x="21" y="15" width="18" height="18" rx="7.5" fill="#FFDCC4"/>' +
-    '<path d="M19.5 22c0-5 4.6-8 10.5-8s10.5 3 10.5 8c0-2.6-4-3.6-10.5-3.6S19.5 19.4 19.5 22z" fill="#F6C25B"/>' +
-    '<circle cx="26.4" cy="25.6" r="1.35" fill="#2A2320"/><circle cx="33.6" cy="25.6" r="1.35" fill="#2A2320"/>' +
-    '</svg>';
+  /* GEOMITTY DASH : Mitty en pixel art, même facture que l'icône 320 */
+  var NEWSICON = '<svg width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="#0E0E10"/><rect x="12" y="20" width="36" height="22" rx="3" fill="#F5F2EA"/><path d="M12 22l18 13 18-13" stroke="#0E0E10" stroke-width="2.6" fill="none"/></svg>';
+  var DASHICON = '<svg width="60" height="60" viewBox="0 0 60 60" shape-rendering="crispEdges"><rect x="0.00" y="0.00" width="60.00" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="3.75" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="18.75" y="3.75" width="22.50" height="3.75" fill="#F6C25B"/><rect x="45.00" y="3.75" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="7.50" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="15.00" y="7.50" width="30.00" height="3.75" fill="#F6C25B"/><rect x="48.75" y="7.50" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="11.25" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="15.00" y="11.25" width="30.00" height="3.75" fill="#F6C25B"/><rect x="48.75" y="11.25" width="3.75" height="3.75" fill="#FFD24A"/><rect x="52.50" y="11.25" width="7.50" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="15.00" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="18.75" y="15.00" width="3.75" height="3.75" fill="#F6C25B"/><rect x="22.50" y="15.00" width="15.00" height="3.75" fill="#FFDCC4"/><rect x="37.50" y="15.00" width="7.50" height="3.75" fill="#F6C25B"/><rect x="48.75" y="15.00" width="3.75" height="3.75" fill="#FFD24A"/><rect x="52.50" y="15.00" width="7.50" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="18.75" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="15.00" y="18.75" width="3.75" height="3.75" fill="#F6C25B"/><rect x="18.75" y="18.75" width="22.50" height="3.75" fill="#FFDCC4"/><rect x="41.25" y="18.75" width="3.75" height="3.75" fill="#F6C25B"/><rect x="48.75" y="18.75" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="22.50" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="15.00" y="22.50" width="3.75" height="3.75" fill="#F6C25B"/><rect x="18.75" y="22.50" width="3.75" height="3.75" fill="#FFDCC4"/><rect x="22.50" y="22.50" width="3.75" height="3.75" fill="#2A2320"/><rect x="26.25" y="22.50" width="7.50" height="3.75" fill="#F2C9A8"/><rect x="33.75" y="22.50" width="3.75" height="3.75" fill="#2A2320"/><rect x="37.50" y="22.50" width="3.75" height="3.75" fill="#FFDCC4"/><rect x="41.25" y="22.50" width="3.75" height="3.75" fill="#F6C25B"/><rect x="48.75" y="22.50" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="26.25" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="15.00" y="26.25" width="3.75" height="3.75" fill="#F6C25B"/><rect x="18.75" y="26.25" width="22.50" height="3.75" fill="#FFDCC4"/><rect x="41.25" y="26.25" width="3.75" height="3.75" fill="#F6C25B"/><rect x="48.75" y="26.25" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="30.00" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="18.75" y="30.00" width="22.50" height="3.75" fill="#FFDCC4"/><rect x="45.00" y="30.00" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="33.75" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="18.75" y="33.75" width="22.50" height="3.75" fill="#3C82E8"/><rect x="45.00" y="33.75" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="37.50" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="18.75" y="37.50" width="3.75" height="3.75" fill="#3C82E8"/><rect x="22.50" y="37.50" width="3.75" height="3.75" fill="#FFFFFF"/><rect x="26.25" y="37.50" width="7.50" height="3.75" fill="#3C82E8"/><rect x="33.75" y="37.50" width="3.75" height="3.75" fill="#FFFFFF"/><rect x="37.50" y="37.50" width="3.75" height="3.75" fill="#3C82E8"/><rect x="45.00" y="37.50" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="41.25" width="11.25" height="3.75" fill="#CFEFF8"/><rect x="11.25" y="41.25" width="11.25" height="3.75" fill="#3C82E8"/><rect x="22.50" y="41.25" width="3.75" height="3.75" fill="#FFFFFF"/><rect x="26.25" y="41.25" width="7.50" height="3.75" fill="#3C82E8"/><rect x="33.75" y="41.25" width="3.75" height="3.75" fill="#FFFFFF"/><rect x="37.50" y="41.25" width="7.50" height="3.75" fill="#3C82E8"/><rect x="45.00" y="41.25" width="15.00" height="3.75" fill="#CFEFF8"/><rect x="0.00" y="45.00" width="15.00" height="3.75" fill="#7ECB6E"/><rect x="15.00" y="45.00" width="22.50" height="3.75" fill="#3C82E8"/><rect x="37.50" y="45.00" width="22.50" height="3.75" fill="#7ECB6E"/><rect x="0.00" y="48.75" width="60.00" height="3.75" fill="#7ECB6E"/><rect x="0.00" y="52.50" width="60.00" height="3.75" fill="#4FA45A"/><rect x="0.00" y="56.25" width="60.00" height="3.75" fill="#4FA45A"/></svg>';
   var APPS = [
     ['Artistes', 'contacts-ios3', ARTISTEICON, 'mgmt'],
     ['Calendrier', null, calIcon(), 'cal'],
@@ -3457,7 +3444,7 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
     ['Caméra', 'cam-ios', CAMICON, 'cam'],
     ['YouTube', 'youtube', YTICON, 'yt'],
     ['Météo', null, METEOICON, 'meteo'],
-    ['Horloge', 'clock-ios', CLOCKICON, 'clock'],
+    ['NEWS', 'news-ios', NEWSICON, 'news'],
     ['Instagram', 'instagram', INSTA, 'ig'],
     ['320', null, JUMPICON, 'game'],
     ['DICE', 'dice', DICEICON, 'dice'],
@@ -3466,7 +3453,6 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
     ['Spotify', 'spotify', SPOTIFY, 'listen'],
     ['Merch', 'merch-vinter', MERCHICON, 'merch'],
     /* jeu de Mitty : s'ouvre dans un onglet (le jeu a besoin du paysage plein écran) */
-    ['NEWS', 'news-ios', '<svg width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="#0E0E10"/><rect x="12" y="20" width="36" height="22" rx="3" fill="#F5F2EA"/><path d="M12 22l18 13 18-13" stroke="#0E0E10" stroke-width="2.6" fill="none"/></svg>', 'news']
   ];
   window.__APPS = APPS;
   function icoHTML(img, svg) {
@@ -3491,6 +3477,15 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
       window.open('dash/index.html', '_blank', 'noopener');
     });
   }
+  /* le jeu ne se charge qu'à l'ouverture de l'app : sinon sa musique
+     peut démarrer dès le déverrouillage, ce qui n'a aucun sens ici */
+  var dashFrame = document.getElementById('dash-frame');
+  function loadDash() {
+    if (dashFrame && !dashFrame.getAttribute('src')) dashFrame.src = dashFrame.dataset.src;
+  }
+  new MutationObserver(function () {
+    if (document.getElementById('phone').getAttribute('data-screen') === 'dash') loadDash();
+  }).observe(document.getElementById('phone'), { attributes: true, attributeFilter: ['data-screen'] });
   Object.keys(ROSTERS).forEach(function (k) {
     var box = document.querySelector('[data-roster="' + k + '"]');
     if (!box) return;
