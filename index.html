@@ -199,6 +199,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .notif-ico img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 9px; object-fit: cover; z-index: 2; }
 .notif-ico { position: relative; overflow: hidden; }
 .ico { position: relative; width: 60px; height: 60px; border-radius: 13.5px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,.22); transition: transform .12s, filter .12s; overflow: hidden; }
+/* le dessin doit remplir la tuile : sur iPad la tuile est plus grande que le viewBox 60×60 */
+.ico > svg { width: 100%; height: 100%; display: block; flex: none; }
 .app-btn:active .ico, .dock .ico:active { transform: scale(.92); filter: brightness(.85); }
 .dock-btn { position: relative; display: flex; }
 .dock .badge { top: -6px; right: -6px; }
@@ -2655,6 +2657,17 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
 .phone.light .meteo .app-head .back, .phone.light .meteo .app-head .app-title { color: #111114; }
 /* iPad : Paname s'ouvre dans une fenêtre large, faite pour un jeu de plateforme */
 .ipad .phone:not(.split):not(.fullwin) .screen.app[data-app="metro"] { width: min(980px, calc(100% - 120px)); margin-left: calc(min(980px, calc(100% - 120px)) / -2); }
+/* GEOMITTY DASH : le jeu a besoin de largeur, on lui donne la même fenêtre que PANAME */
+.ipad .phone:not(.split):not(.fullwin) .screen.app[data-app="dash"] { width: min(980px, calc(100% - 120px)); margin-left: calc(min(980px, calc(100% - 120px)) / -2); }
+/* GEOMITTY DASH : le jeu occupe toute la fenêtre, sans marge */
+.screen.app[data-app="dash"] .app-body { padding: 0; background: #0B0F14; overflow: hidden; }
+.dash-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #0B0F14; }
+.dash-home, .dash-full { position: absolute; z-index: 6; top: max(14px, env(safe-area-inset-top)); min-height: 34px; border-radius: 17px;
+  background: rgba(12,18,26,.62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: #F4F1E8; font: 700 12px/1 'Archivo', Inter, sans-serif; letter-spacing: .04em;
+  box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 4px 14px rgba(0,0,0,.35); }
+.dash-home { left: 14px; width: 34px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.dash-full { left: 56px; right: auto; width: 34px; padding: 0; display: flex; align-items: center; justify-content: center; }
 </style>
 </head>
 <body>
@@ -3082,7 +3095,16 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
     <button class="home-bar" data-open="home" aria-label="Retour à l'accueil"><span class="bar"></span></button>
   </section>
 
-  <section class="screen app cold calc" data-app="calc" aria-label="Calculatrice">
+    <section class="screen app cold dash" data-app="dash" aria-label="Geomitty Dash">
+    <div class="app-body">
+      <iframe class="dash-frame" id="dash-frame" src="dash/index.html" title="Geomitty Dash — le jeu de Mitty" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe>
+      <button type="button" class="dash-home" data-open="home" aria-label="Accueil"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 5.4L8 12l6.6 6.6"/></svg></button>
+      <button type="button" class="dash-full" id="dash-full" aria-label="Jouer en plein écran" title="Jouer en plein écran"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></button>
+    </div>
+    <button class="home-bar" data-open="home" aria-label="Retour à l'accueil"><span class="bar"></span></button>
+  </section>
+
+<section class="screen app cold calc" data-app="calc" aria-label="Calculatrice">
     <div class="app-body">
       <button type="button" class="bk bk-dark calc-home" data-open="home" aria-label="Accueil"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 5.4L8 12l6.6 6.6"/></svg></button>
       <div class="calc-display" id="calc-display" aria-live="polite">0</div>
@@ -3410,6 +3432,22 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
     '<path d="M26.6 18.4a3.4 3.4 0 1 1 4.6 3.2c-.8.3-1.2 1-1.2 1.8v2.2"/><path d="M30 25.6L12.5 37.8c-1.3.9-.7 2.9.9 2.9h33.2c1.6 0 2.2-2 .9-2.9z"/></g>' +
     '<g transform="rotate(-14 41 44)"><path d="M35.5 38.5h10.2a2 2 0 0 1 2 2v7.2a2 2 0 0 1-2 2H35.5l-4.2-5.6z" fill="url(#mct)"/><circle cx="35.6" cy="44.1" r="1.4" fill="#0B0A10"/></g></svg>';
   var COLICON = '';
+  /* GEOMITTY DASH : Mitty (cheveux blonds, survêtement bleu) sur fond ciel/herbe */
+  var DASHICON = '<svg width="60" height="60" viewBox="0 0 60 60">' +
+    '<defs><linearGradient id="dg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFEFF8"/><stop offset="1" stop-color="#9FDCC4"/></linearGradient>' +
+    '<linearGradient id="dg-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ECB6E"/><stop offset="1" stop-color="#4FA45A"/></linearGradient>' +
+    '<linearGradient id="dg-suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C82E8"/><stop offset="1" stop-color="#2A5FC2"/></linearGradient></defs>' +
+    '<rect width="60" height="60" fill="url(#dg-sky)"/>' +
+    '<path d="M0 40q14-7 30-3t30 1v22H0z" fill="url(#dg-grass)"/>' +
+    '<circle cx="48" cy="13" r="6" fill="#FFD24A"/><circle cx="48" cy="13" r="3.4" fill="none" stroke="#E0A72B" stroke-width="1.2"/>' +
+    '<circle cx="16.5" cy="30" r="7" fill="#F6C25B"/><circle cx="43.5" cy="30" r="7" fill="#F6C25B"/>' +
+    '<rect x="27" y="32" width="6" height="6" rx="2" fill="#F2C9A8"/>' +
+    '<path d="M20 50V40a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v10z" fill="url(#dg-suit)"/>' +
+    '<path d="M25 35.4v14M35 35.4v14" stroke="#FFFFFF" stroke-width="1.7"/>' +
+    '<rect x="21" y="15" width="18" height="18" rx="7.5" fill="#FFDCC4"/>' +
+    '<path d="M19.5 22c0-5 4.6-8 10.5-8s10.5 3 10.5 8c0-2.6-4-3.6-10.5-3.6S19.5 19.4 19.5 22z" fill="#F6C25B"/>' +
+    '<circle cx="26.4" cy="25.6" r="1.35" fill="#2A2320"/><circle cx="33.6" cy="25.6" r="1.35" fill="#2A2320"/>' +
+    '</svg>';
   var APPS = [
     ['Artistes', 'contacts-ios3', ARTISTEICON, 'mgmt'],
     ['Calendrier', null, calIcon(), 'cal'],
@@ -3424,12 +3462,11 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
     ['320', null, JUMPICON, 'game'],
     ['DICE', 'dice', DICEICON, 'dice'],
     ['PANAME', 'paname-pixel', METROICON, 'metro'],
-    ['Calculatrice', 'calc-ios', CALCICON, 'calc'],
+    ['DASH', null, DASHICON, 'dash'],
     ['Spotify', 'spotify', SPOTIFY, 'listen'],
     ['Merch', 'merch-vinter', MERCHICON, 'merch'],
     /* jeu de Mitty : s'ouvre dans un onglet (le jeu a besoin du paysage plein écran) */
-    ['NEWS', 'news-ios', '<svg width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="#0E0E10"/><rect x="12" y="20" width="36" height="22" rx="3" fill="#F5F2EA"/><path d="M12 22l18 13 18-13" stroke="#0E0E10" stroke-width="2.6" fill="none"/></svg>', 'news'],
-    ['DASH', 'dash-ios', '<svg width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="#63b84a"/><path d="M23 17l21 13-21 13z" fill="#fff"/></svg>', 'dash', 'https://selectaagency.github.io/geomitty-dash/']
+    ['NEWS', 'news-ios', '<svg width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="#0E0E10"/><rect x="12" y="20" width="36" height="22" rx="3" fill="#F5F2EA"/><path d="M12 22l18 13 18-13" stroke="#0E0E10" stroke-width="2.6" fill="none"/></svg>', 'news']
   ];
   window.__APPS = APPS;
   function icoHTML(img, svg) {
@@ -3446,6 +3483,14 @@ html.ipad body { background: #0E0E12; background-image: radial-gradient(90% 70% 
   }).join('');
 
   var chevron = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7D7A86" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+
+  /* GEOMITTY DASH : bouton plein écran (le jeu aime le paysage) */
+  var dashFull = document.getElementById('dash-full');
+  if (dashFull) {
+    dashFull.addEventListener('click', function () {
+      window.open('dash/index.html', '_blank', 'noopener');
+    });
+  }
   Object.keys(ROSTERS).forEach(function (k) {
     var box = document.querySelector('[data-roster="' + k + '"]');
     if (!box) return;
